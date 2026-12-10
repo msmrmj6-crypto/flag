@@ -33,7 +33,7 @@ git clone https://github.com/msmrmj6-crypto/flag.git
 cd flag
 gradle build     # أو ./gradlew build إذا أنشأت wrapper بـ: gradle wrapper
 ```
-يتطلب ذلك جافا 21 واتصال إنترنت عادي (لتحميل Minecraft و Fabric API تلقائياً).
+يتطلب ذلك **جافا 25** لتشغيل Gradle/Loom نفسه (أما كود المود المُترجَم فيبقى متوافقاً مع جافا 21 وهو ما يشغّل Minecraft 1.21.11 فعلياً) + اتصال إنترنت عادي (لتحميل Minecraft و Fabric API تلقائياً).
 
 ### إن ظهر خطأ "plugin not found" أو نسخة غير موجودة لاحقاً
 إذا بنيت المشروع بعد مرور وقت طويل وتغيّرت الإصدارات الموصى بها من Fabric، راجع فرع `1.21.11` في https://github.com/FabricMC/fabric-example-mod وحدّث القيم في `gradle.properties` لتطابقه (أو راجع https://fabricmc.net/develop/ لإصدار Minecraft الذي تستخدمه).
