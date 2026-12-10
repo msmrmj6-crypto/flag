@@ -60,7 +60,8 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK, id, block);
 
         BlockItem item = new BlockItem(block, new Item.Properties()
-                .setId(ResourceKey.create(Registries.ITEM, id)));
+                .setId(ResourceKey.create(Registries.ITEM, id))
+                .useBlockDescriptionPrefix());
         Registry.register(BuiltInRegistries.ITEM, id, item);
 
         ALL_BLOCKS.add(block);
