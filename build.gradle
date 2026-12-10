@@ -12,6 +12,14 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+    // We don't use any injected interfaces from dependencies, and this avoids a
+    // known Loom/Fabric API javadoc-remapping crash on some version combos.
+    interfaceInjection {
+        enableDependencyInterfaceInjection = false
+    }
+}
+
 repositories {
     mavenCentral()
     maven { url 'https://maven.fabricmc.net/' }
