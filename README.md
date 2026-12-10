@@ -22,7 +22,7 @@ src/main/resources/
 ```
 
 ## تنبيه مهم بخصوص البناء (Build)
-كتبتُ كل الكود والموارد كاملةً، لكن بيئة التنفيذ التي أعمل بها هنا **ممنوعة من الوصول إلى خوادم Maven/Fabric/Gradle** (حسابك الحالي على الخطة المجانية يسمح فقط بمدراء الحزم مثل npm/pip)، لذلك لم أستطع تشغيل `gradle build` فعلياً هنا لإنتاج ملف `.jar` جاهز وتجربته. لحل هذا تركت لك طريقتين:
+كتبتُ كل الكود والموارد كاملةً، وأرقام الإصدارات في `gradle.properties` (Minecraft 1.21.11، Fabric Loader 0.20.1، Fabric API 0.141.7+1.21.11، إضافة Loom) منسوخة بالضبط من مستودع Fabric الرسمي `fabric-example-mod` (فرع `1.21.11`) — وليست تخمينًا. لكن بيئة التنفيذ التي أعمل بها هنا **ممنوعة من الوصول إلى خوادم Maven/Fabric/Gradle** (حسابك الحالي على الخطة المجانية يسمح فقط بمدراء الحزم مثل npm/pip)، لذلك لم أستطع تشغيل `gradle build` فعلياً هنا لإنتاج ملف `.jar` وتجربته بنفسي قبل تسليمه. لحل هذا تركت لك طريقتين:
 
 ### الطريقة 1 (الأسهل): GitHub Actions يبني الـ jar تلقائياً
 أضفتُ ملف `.github/workflows/build.yml`. بعد رفع هذا المستودع (تم بالفعل)، اذهب إلى تبويب **Actions** في مستودعك على GitHub، ستجد أن البناء بدأ تلقائياً. عند اكتماله بنجاح، ستجد ملف **flagmod.jar** جاهزاً للتحميل من قسم **Artifacts** في نفس الصفحة — ضعه في مجلد `mods` داخل Fabric Loader.
@@ -35,8 +35,8 @@ gradle build     # أو ./gradlew build إذا أنشأت wrapper بـ: gradle w
 ```
 يتطلب ذلك جافا 21 واتصال إنترنت عادي (لتحميل Minecraft و Fabric API تلقائياً).
 
-### إن ظهر خطأ "plugin not found" أو نسخة غير موجودة
-رقم إصدار إضافة Loom في `build.gradle` (`fabric-loom`) مكتوب بأفضل تقدير لدي لأني لا أستطيع الوصول لموقع Fabric من هنا للتأكد من الرقم الأحدث تماماً وقت بنائك. إن رفض Gradle الرقم، افتح https://fabricmc.net/develop/ أو https://github.com/FabricMC/fabric-loom/releases وضع الرقم الظاهر هناك مكان `1.9-SNAPSHOT` في أول سطر بالملف — سطر واحد فقط يحتاج تعديل. باقي القيم (Fabric Loader، إصدار اللعبة، Fabric API) مثبّتة من صفحة Fabric الرسمية لإصدار 1.21.11 أو تُجلب تلقائياً (`+`).
+### إن ظهر خطأ "plugin not found" أو نسخة غير موجودة لاحقاً
+إذا بنيت المشروع بعد مرور وقت طويل وتغيّرت الإصدارات الموصى بها من Fabric، راجع فرع `1.21.11` في https://github.com/FabricMC/fabric-example-mod وحدّث القيم في `gradle.properties` لتطابقه (أو راجع https://fabricmc.net/develop/ لإصدار Minecraft الذي تستخدمه).
 
 ## إضافة المزيد من الأعلام لاحقاً
 لإضافة علم جديد: ضع صورته في `src/main/resources/assets/flagmod/textures/block/flag_xxx.png` (مربعة الأبعاد)، ثم انسخ وعدّل أي ملف من `blockstates` و`models/block` و`models/item` وغيّر الاسم، وأضف سطراً في `ModBlocks.java` وفي ملفي اللغة.

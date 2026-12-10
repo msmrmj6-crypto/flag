@@ -1,7 +1,7 @@
 plugins {
-    // If Gradle reports this plugin/version can't be resolved, check the latest Loom
-    // release at https://github.com/FabricMC/fabric-loom/releases and update the version here.
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    // Exact plugin id + version confirmed from Fabric's own official example-mod
+    // repository, branch "1.21.11" (github.com/FabricMC/fabric-example-mod).
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -12,27 +12,16 @@ base {
     archivesName = project.archives_base_name
 }
 
-loom {
-    // We don't use any injected interfaces from dependencies, and this avoids a
-    // known Loom/Fabric API javadoc-remapping crash on some version combos.
-    interfaceInjection {
-        enableDependencyInterfaceInjection = false
-    }
-}
-
 repositories {
-    mavenCentral()
-    maven { url 'https://maven.fabricmc.net/' }
+    // Loom adds the Minecraft/Fabric maven repos automatically.
 }
 
 dependencies {
-    // Minecraft itself + its official (Mojang) names, so we never need to track a
-    // separate Yarn mappings build number.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
