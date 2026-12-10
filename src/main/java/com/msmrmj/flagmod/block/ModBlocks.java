@@ -3,7 +3,9 @@ package com.msmrmj.flagmod.block;
 import com.msmrmj.flagmod.FlagMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -47,16 +49,18 @@ public final class ModBlocks {
     public static final Block FLAG_IRAQ = register("flag_iraq");
 
     private static Block register(String name) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(FlagMod.MOD_ID, name);
+        Identifier id = Identifier.fromNamespaceAndPath(FlagMod.MOD_ID, name);
 
         Block block = new Block(BlockBehaviour.Properties.of()
+                .setId(ResourceKey.create(Registries.BLOCK, id))
                 .mapColor(MapColor.COLOR_RED)
                 .strength(2.0f, 6.0f)
                 .sound(SoundType.WOOL)
         );
         Registry.register(BuiltInRegistries.BLOCK, id, block);
 
-        BlockItem item = new BlockItem(block, new Item.Properties());
+        BlockItem item = new BlockItem(block, new Item.Properties()
+                .setId(ResourceKey.create(Registries.ITEM, id)));
         Registry.register(BuiltInRegistries.ITEM, id, item);
 
         ALL_BLOCKS.add(block);
