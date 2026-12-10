@@ -1,0 +1,18 @@
+{
+  "block.flagmod.flag_spain": "Spain Flag",
+  "block.flagmod.flag_algeria": "Algeria Flag",
+  "block.flagmod.flag_portugal": "Portugal Flag",
+  "block.flagmod.flag_france": "France Flag",
+  "block.flagmod.flag_yemen": "Yemen Flag",
+  "block.flagmod.flag_iran": "Iran Flag",
+  "block.flagmod.flag_russia": "Russia Flag",
+  "block.flagmod.flag_china": "China Flag",
+  "block.flagmod.flag_netherlands": "Netherlands Flag",
+  "block.flagmod.flag_germany": "Germany Flag",
+  "block.flagmod.flag_england": "England Flag",
+  "block.flagmod.flag_mexico": "Mexico Flag",
+  "block.flagmod.flag_belgium": "Belgium Flag",
+  "block.flagmod.flag_egypt": "Egypt Flag",
+  "block.flagmod.flag_iraq": "Iraq Flag",
+  "itemGroup.flagmod.flags": "World Flags"
+}

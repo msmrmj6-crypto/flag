@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "flagmod",
+  "version": "${version}",
+  "name": "World Flags",
+  "description": "يضيف 15 بلوكاً ثلاثي الأبعاد (ليست بلوكات رقيقة)، كل واحد مرسوم عليه علم دولة مختلفة على أوجهه الستة، ومجمّعة في تبويب خاص بها في وضع الإبداعي.",
+  "authors": [
+    "msmrmj6"
+  ],
+  "contact": {
+    "homepage": "https://github.com/msmrmj6-crypto/flag",
+    "sources": "https://github.com/msmrmj6-crypto/flag"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.msmrmj.flagmod.FlagMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
